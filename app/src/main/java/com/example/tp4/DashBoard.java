@@ -37,35 +37,17 @@ public class DashBoard extends AppCompatActivity {
         DB_DAO dbDao=new DB_DAO(this);
         EtudientUtils etudientUtils = new EtudientUtils();
         List<Etudient> etudientList = dbDao.getAll();
-        List<Etudient> filtredEtudient = etudientUtils.filterEtudient(etudientList,matricule);
-
-        Button btn = (Button) findViewById(R.id.show);
+        Button btn = (Button) findViewById(R.id.showList);
         btn.setOnClickListener(evt->{
-            showList(filtredEtudient);
-
+            showList(etudientList);
         });
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-
-        DB_DAO dbDao = new DB_DAO(this);
-        List<Etudient> etudientList = dbDao.getAll();
-
-        ListView lst = findViewById(R.id.lstv);
-        EtudientAdapater adapter = new EtudientAdapater(this, etudientList);
-        lst.setAdapter(adapter);
-    }
 
     private void showList(List<Etudient> etudientList)
     {
         ListView lst =(ListView) findViewById(R.id.lstv);
-
         EtudientAdapater adapter = new EtudientAdapater(this,etudientList);
         lst.setAdapter(adapter);
-
-
-
     }
 }

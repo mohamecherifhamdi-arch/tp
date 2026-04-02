@@ -33,7 +33,7 @@
         android:padding="16dp">
 
         <Button
-            android:id="@+id/show"
+            android:id="@+id/showList"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Lister les Etudients"

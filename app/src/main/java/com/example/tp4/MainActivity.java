@@ -27,7 +27,6 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
          DB_DAO dbDao=new DB_DAO(this);
-       // dbDao.deleteAll();
           EtudientUtils etudientUtils = new EtudientUtils();
          //long res = dbDao.insert(new Etudient(111,"cherif","hamdi","azerty@gmail.com","mdppp"));
         Button ValidationBtn = (Button) findViewById(R.id.btn1);
@@ -40,9 +39,7 @@ public class MainActivity extends AppCompatActivity {
             String email = emailInput.getText().toString();
             String mdp = mdpInput.getText().toString();
 
-            View view = findViewById(android.R.id.content); //????
-            // long resd = dbDao.insert(new Etudient(3117111,"cherif","hamdi",email,mdp));
-            //String response EtudientUtils.checkLogin(email,mdp);
+            View view = findViewById(android.R.id.content);
             Etudient res = dbDao.getEtudientByLogin(email,mdp);
            if(Objects.isNull(res))
            {
@@ -58,26 +55,8 @@ public class MainActivity extends AppCompatActivity {
            }
         });
         InscriptionBtn.setOnClickListener(event -> {
-           // long resd = dbDao.insert(new Etudient(3117111,"cherif","hamdi",email,mdp));
-            //String response EtudientUtils.checkLogin(email,mdp);
-
-
             Intent router = new Intent(this,MainActivity2.class);
             startActivity(router);
         });
-
-
-
-         // res = dbDao.insert(new Etudient(3111,"cherif","hamdi","azerty@gmail.com","mdppp"));
-
-        ///EditText myText =(EditText) findViewById(R.id.teeext);
-        ///myText.setText(String.valueOf(String.valueOf(res)));
-
-     /*   ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });*/
-
     }
 }

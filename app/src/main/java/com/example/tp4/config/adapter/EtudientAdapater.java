@@ -51,12 +51,12 @@ public class EtudientAdapater extends BaseAdapter {
 
         TextView input = convertView.findViewById(R.id.input1);
         TextView input2 = convertView.findViewById(R.id.input2);
-        TextView input3 = convertView.findViewById(R.id.input3);
+      //  TextView input3 = convertView.findViewById(R.id.input3);
 
         Etudient etudient = getItem(position);
         input.setText(etudient.getNom());
         input2.setText(etudient.getPrenom());
-        input3.setText(etudient.getEmail());
+        //input3.setText(etudient.getEmail());
         Button btnDetails = convertView.findViewById(R.id.show);
 
         btnDetails.setOnClickListener(v -> {

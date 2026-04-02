@@ -34,10 +34,7 @@
             android:id="@+id/input2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" ></TextView>
-        <TextView
-            android:id="@+id/input3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"></TextView>
+
     </LinearLayout>
 
     <Button
